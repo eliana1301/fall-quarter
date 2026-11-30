@@ -1,0 +1,228 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 9 Describing and Defining: Practice and Games</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#0c2340;--gold:#ae9142;--mblue:#143865;--bblue:#1c4f8f;--dgold:#8c7535;--bgold:#d39f10;--steel:#81a7c1;--red:#ab100b;--tint:#eef1f6;--cream:#faf3e3;--ok:#1f7a4a;--okbg:#e3f3ea;--nobg:#f6e3e2}
+*{box-sizing:border-box}html,body{margin:0;background:#fff;color:#1a1a1a;font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif;font-size:20px}
+header{background:var(--navy);color:#fff;border-top:8px solid var(--gold);display:flex;align-items:center;gap:20px;padding:12px 28px;flex-wrap:wrap}
+header img{height:50px}header h1{font-family:Cambria,Georgia,serif;font-size:30px;margin:0}header p{margin:2px 0 0;color:var(--steel);font-style:italic;font-size:17px}
+nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+nav button{font:inherit;font-size:17px;font-weight:700;background:transparent;color:#fff;border:2px solid var(--gold);padding:9px 14px;border-radius:999px;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--gold);color:var(--navy)}
+button:focus-visible{outline:3px solid var(--bgold);outline-offset:2px}
+main{max-width:1400px;margin:0 auto;padding:20px 28px 36px}
+.stage{color:var(--dgold);font-weight:700;font-size:18px;margin:0}
+h2{font-family:Cambria,Georgia,serif;color:var(--navy);font-size:34px;margin:2px 0 6px}
+.lead{margin:0 0 14px;font-size:20px;color:#333}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.chip{font:inherit;font-weight:700;font-size:18px;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:8px 16px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--navy);color:#fff}
+.btn{font:inherit;font-weight:700;font-size:19px;border:0;border-radius:999px;padding:10px 20px;cursor:pointer}
+.btn.navy{background:var(--navy);color:#fff}.btn.gold{background:var(--gold);color:var(--navy)}.btn.line{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn.green{background:var(--ok);color:#fff}.btn.red{background:var(--red);color:#fff}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:14px}
+@keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* builder */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sent{background:var(--navy);color:#fff;border-radius:16px;padding:18px 22px;font-family:Cambria,Georgia,serif;font-size:32px;font-weight:700}
+.sent small{display:block;font-family:Calibri,Carlito,sans-serif;font-size:16px;color:var(--gold);letter-spacing:.05em;margin-bottom:4px}
+.words{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0 8px}
+.w{font:inherit;font-family:Cambria,Georgia,serif;font-size:30px;font-weight:700;border:3px solid var(--mblue);background:#fff;color:var(--mblue);border-radius:12px;padding:6px 22px;cursor:pointer}
+.w.wrong{border-color:var(--red);color:var(--red);background:var(--nobg);animation:shake .3s}.w.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.msg{font-weight:700;font-size:20px;min-height:28px}.msg.bad{color:var(--red)}.msg.good{color:var(--ok)}
+.result{margin-top:10px;border:3px dashed var(--ok);border-radius:16px;padding:16px 20px;font-family:Cambria,Georgia,serif;font-size:32px;background:#f6fbf8;animation:pop .3s}
+.result b{color:var(--ok);border-bottom:3px solid var(--ok)}.result small{display:block;font-family:Calibri,Carlito,sans-serif;font-size:17px;color:#2f5f46;margin-top:6px}
+/* choose */
+.score{margin-left:auto;background:var(--tint);color:var(--navy);font-weight:800;padding:10px 18px;border-radius:999px;font-size:20px}
+.fb{position:sticky;top:0;z-index:5;margin:0 0 12px;padding:12px 18px;border-radius:12px;font-size:21px;font-weight:700;background:var(--tint);color:var(--navy)}
+.fb.good{background:var(--okbg);color:var(--ok)}.fb.bad{background:var(--nobg);color:var(--red)}
+.story{border:2px solid var(--navy);border-radius:14px;padding:22px 28px;font-family:Cambria,Georgia,serif;font-size:24px;line-height:2.05}
+.story h3{margin:0;font-size:30px;color:var(--navy)}.story .url{font-family:Calibri,Carlito,sans-serif;color:var(--dgold);font-weight:700;font-size:17px;margin-bottom:6px}
+.para{display:flex;gap:16px;align-items:flex-start;margin:6px 0}
+.pn{flex:none;width:40px;height:40px;margin-top:8px;border-radius:50%;background:var(--navy);color:#fff;font-family:Calibri,Carlito,sans-serif;font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center}
+.ch{display:inline-flex;gap:4px;align-items:center;white-space:nowrap;vertical-align:middle}.ch .num{font-family:Calibri,Carlito,sans-serif;font-weight:800;color:var(--dgold);font-size:20px}
+.opt{font:inherit;font-size:22px;border:2px solid var(--mblue);background:#fff;color:var(--mblue);border-radius:10px;padding:0 10px;cursor:pointer;line-height:1.5}
+.opt.right{background:var(--ok);border-color:var(--ok);color:#fff}.opt.wrong{background:var(--nobg);border-color:var(--red);color:var(--red);text-decoration:line-through;animation:shake .3s}.opt.dim{opacity:.35}
+.whybox{margin-top:18px;border:2px solid var(--ok);border-radius:14px;padding:12px 22px}.whybox h3{font-family:Cambria,Georgia,serif;color:var(--ok);margin:0 0 6px;font-size:24px}.whybox ul{margin:0;padding-left:22px;font-size:20px}
+.jobs{margin-top:22px;border:2px solid var(--gold);border-radius:14px;padding:16px 22px}.jobs h3{font-family:Cambria,Georgia,serif;color:var(--navy);margin:0 0 10px;font-size:26px}
+.jrow{display:flex;align-items:center;gap:12px;margin:8px 0;flex-wrap:wrap}.jrow .pn{margin:0}
+.job{font:inherit;font-size:19px;border:2px solid var(--dgold);background:#fff;color:var(--navy);border-radius:999px;padding:6px 16px;cursor:pointer}
+.job.right{background:var(--ok);border-color:var(--ok);color:#fff}.job.wrong{background:var(--nobg);border-color:var(--red);color:var(--red);animation:shake .3s}
+/* chain + heads up */
+.rules{background:var(--cream);border-left:6px solid var(--gold);border-radius:12px;padding:12px 18px 12px 38px;margin:0 0 14px;font-size:19px}
+.rules li{margin:3px 0}
+.big{border-radius:18px;background:var(--navy);color:#fff;min-height:220px;display:flex;align-items:center;justify-content:center;text-align:center;padding:26px;animation:pop .3s}
+.big small{display:block;font-size:20px;color:var(--gold);font-weight:800;letter-spacing:.05em;margin-bottom:8px}
+.big .word{font-family:Cambria,Georgia,serif;font-size:72px;font-weight:700;line-height:1.1}
+.exbox{margin-top:12px;background:var(--okbg);color:var(--ok);border-left:6px solid var(--ok);border-radius:12px;padding:14px 18px;font-size:28px;font-weight:700;animation:pop .3s}
+.timer{margin-left:auto;font-weight:800;font-size:40px;color:var(--navy);min-width:100px;text-align:center;background:var(--cream);border-radius:14px;padding:4px 14px}.timer.low{color:#fff;background:var(--red)}
+.hu{position:fixed;inset:0;z-index:40;background:var(--navy);color:#fff;display:flex;flex-direction:column}
+.hu .top{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;font-weight:800;font-size:24px}
+.hu .top .t{font-size:44px;background:rgba(255,255,255,.12);border-radius:14px;padding:2px 18px}.hu .top .t.low{background:var(--red)}
+.hu .mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px}
+.hu .cat{color:var(--gold);font-weight:800;font-size:28px;letter-spacing:.08em}
+.hu .hw{font-family:Cambria,Georgia,serif;font-weight:700;font-size:min(16vw,150px);line-height:1.05;margin:8px 0}
+.hu .hint{color:var(--steel);font-size:22px}
+.hu .bot{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.hu .bot button{font:inherit;font-weight:800;font-size:36px;border:0;padding:26px 0;cursor:pointer}
+.hu .pass{background:var(--red);color:#fff}.hu .got{background:var(--ok);color:#fff}
+.hu .flash{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s}
+.sum{border:2px solid var(--navy);border-radius:14px;padding:16px 20px;margin-top:14px}.sum h3{font-family:Cambria,Georgia,serif;color:var(--navy);margin:0 0 8px;font-size:26px}
+.sum .g{color:var(--ok);font-weight:700}.sum .p{color:var(--red);font-weight:700}
+.rc{border:2px solid var(--navy);border-radius:16px;padding:14px 20px;margin:0 0 16px}
+.rc h3{font-family:Cambria,Georgia,serif;color:var(--navy);margin:0 0 10px;font-size:26px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.rnd{background:var(--gold);color:#fff;font-family:Calibri,Carlito,sans-serif;font-size:15px;letter-spacing:.08em;padding:3px 10px;border-radius:6px;text-transform:uppercase}.rnd.red{background:var(--red)}
+.rt{border-collapse:collapse;width:100%}.rt th{background:var(--navy);color:#fff;text-align:left;padding:6px 10px}.rt td{border:1px solid #d5dbe5;padding:6px 10px}.rt .u{font-weight:800;color:var(--dgold);font-size:22px}
+.dn{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dcard{border-radius:12px;background:var(--tint);padding:12px 16px}.dcard.nd{background:var(--cream)}
+.dcard h4{margin:0 0 6px;font-family:Cambria,Georgia,serif;color:var(--navy);font-size:22px}.dcard p{margin:3px 0}.dcard .ex{font-style:italic;color:#333;border-top:1px solid #d5dbe5;padding-top:6px}
+.test{margin-top:12px;background:var(--navy);color:#fff;border-radius:12px;padding:12px 16px;font-size:20px}.test b{color:var(--gold)}
+.drop{margin:10px 0 0;color:var(--dgold);font-weight:700}
+.wm{display:grid;grid-template-columns:1fr 1fr 220px;gap:8px;margin:6px 0}.wm span{border-radius:8px;padding:6px 10px}.wm .no{background:var(--nobg);color:var(--red)}.wm .yes{background:var(--okbg);color:var(--ok);font-weight:700}.wm .why{background:var(--tint);color:var(--navy)}
+.cm{color:var(--red);font-size:1.3em;border:0!important}
+footer{background:var(--navy);color:#fff;font-style:italic;font-size:15px;padding:10px 28px;border-bottom:8px solid var(--gold)}
+@media (max-width:820px){.dn{grid-template-columns:1fr}.wm{grid-template-columns:1fr}.rc h3{font-size:20px}.rt .u{font-size:17px}.test{font-size:16px}html,body{font-size:17px}header{gap:10px 14px;padding:10px 14px}header img{height:38px}header h1{font-size:22px}header p{font-size:14px}
+ nav{margin-left:0;width:100%}nav button{flex:1 1 45%;font-size:14px;padding:7px 4px}main{padding:12px}h2{font-size:24px}.lead,.rules{font-size:16px}
+ .pair{grid-template-columns:1fr}.sent{font-size:21px;padding:12px}.w{font-size:21px;padding:4px 14px}.msg{font-size:16px}.result{font-size:21px}
+ .fb,.score{font-size:16px}.story{font-size:18px;line-height:1.95;padding:14px 12px}.story h3{font-size:22px}.para{gap:10px}.pn{width:30px;height:30px;font-size:16px;margin-top:5px}
+ .ch{white-space:normal;flex-wrap:wrap}.opt{font-size:17px;padding:0 8px}.whybox ul{font-size:16px}.job{font-size:15px;padding:6px 11px}
+ .big .word{font-size:44px}.exbox{font-size:19px}.timer{font-size:28px}.btn{font-size:15px;padding:8px 14px}.chip{font-size:15px;padding:6px 12px}
+ .hu .bot button{font-size:28px;padding:20px 0}.hu .cat{font-size:20px}.hu .hint{font-size:16px}footer{font-size:13px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><img src="data:image/png;base64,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" alt="Approach International Student Center">
+<div><h1>Describing and Defining</h1><p>Grammar and Writing, Week 9, Independent Level</p></div>
+<nav role="tablist"><button role="tab" aria-selected="true" data-tab="t0">Rules</button><button role="tab" aria-selected="false" data-tab="t1">A. Clause Builder</button>
+<button role="tab" aria-selected="false" data-tab="t3">B. Chain Definitions</button><button role="tab" aria-selected="false" data-tab="t5">C. Commas?</button>
+<button role="tab" aria-selected="false" data-tab="t2">D. Choose</button><button role="tab" aria-selected="false" data-tab="t4">F. Guess Who, What, Where</button></nav></header>
+<main>
+<section id="t0"><p class="stage">Reference card</p><h2>Relative Clauses: All the Rules</h2>
+<div class="rc"><h3><span class="rnd">Round 1</span> The basics: who, which, that, where</h3><div id="r1"></div></div>
+<div class="rc"><h3><span class="rnd">Round 2</span> Necessary or extra information?</h3><div class="dn" id="r2"></div><div class="test" id="rtest"></div><p class="drop" id="rdrop"></p></div>
+<div class="rc"><h3><span class="rnd red">Watch out</span> Common mistakes</h3><div id="r3"></div></div></section>
+<section id="t1" hidden><p class="stage">Round 1 · Practice · Task A</p><h2>Clause Builder</h2><p class="lead">Join the two sentences into one. Choose the right word.</p>
+<div class="chips" id="bchips"></div>
+<div class="pair"><div class="sent"><small>SENTENCE 1</small><span id="sa"></span></div><div class="sent"><small>SENTENCE 2</small><span id="sb"></span></div></div>
+<div class="words" id="bwords"></div><div class="msg" id="bmsg"></div><div id="bres"></div>
+<div class="row"><button class="btn navy" id="bnext">Next ▶</button></div></section>
+
+<section id="t2" hidden><p class="stage">Round 2 · Practice · Task D</p><h2>A website description</h2>
+<div class="row" style="margin:0 0 12px"><span>Tap the correct words. Then match each paragraph to its job.</span><button class="btn gold" id="showAll">Show all answers</button><button class="btn navy" id="reset">Start again</button><span class="score" id="score">0 / 8</span></div>
+<div class="fb" id="fb">Tap an answer in the text.</div><div class="story" id="story"></div>
+<div class="whybox" id="whyBox" hidden><h3>Why?</h3><ul id="whyList"></ul></div><div class="jobs"><h3>What is the job of each paragraph?</h3><div id="jobs"></div></div></section>
+
+<section id="t3" hidden><p class="stage">Round 1 · Practice · Task B</p><h2>Chain Definitions</h2>
+<ol class="rules" id="crules"></ol><div class="chips" id="cchips"></div>
+<div class="big" id="cbig"></div><div class="exbox" id="cex" hidden></div>
+<div class="row"><button class="btn gold" id="cnext">Next word ▶</button><button class="btn line" id="cshow">Show example</button><button class="btn navy" id="cstart">Start 10 s</button><span class="timer" id="ctime">10</span></div></section>
+
+<section id="t4" hidden><p class="stage">Round 2 · Practice · Task F</p><h2>Guess Who, What, Where</h2>
+<ol class="rules" id="hrules"></ol>
+<div class="row" style="margin-top:0"><button class="btn gold" id="hstart" style="font-size:24px;padding:14px 28px">Start a round (60 s) ▶</button><span id="hleft"></span></div>
+<div class="sum" id="hsum" hidden></div></section>
+</main>
+<section id="t5" hidden><p class="stage">Round 2 · Practice · Task C</p><h2>Commas or no commas?</h2>
+<p class="lead">Is the clause necessary (it tells us which one) or extra information? Use the delete test!</p>
+<div class="chips" id="kchips"></div><div class="big" id="kbig" style="min-height:160px"></div>
+<div class="row"><button class="btn line" id="kD" style="font-size:22px">Necessary: no commas</button><button class="btn gold" id="kN" style="font-size:22px">Extra: add commas</button><span class="score" id="kscore">0 / 8</span></div>
+<div class="msg" id="kmsg" style="margin-top:10px"></div><div id="kres"></div><div class="row"><button class="btn navy" id="knext">Next ▶</button></div></section>
+<footer>Approach International Student Center · Grammar and Writing · Week 9</footer>
+<div class="hu" id="hu" hidden><div class="top"><span id="hscore">✓ 0</span><span class="t" id="ht">60</span><button class="btn line" id="hstop" style="font-size:16px">End round</button></div>
+<div class="mid"><div class="cat" id="hcat"></div><div class="hw" id="hword"></div><div class="hint">Describe it: who · that · where. Do not say the word!</div></div>
+<div class="bot"><button class="pass" id="hpass">Pass</button><button class="got" id="hgot">Got it! ✓</button></div><div class="flash" id="hflash"></div></div>
+<script>
+const D = {"builder": [{"a": "I have a friend.", "b": "She speaks five languages.", "kind": "person", "ok": ["who", "that"], "result": ["I have a friend ", "who", " speaks five languages."]}, {"a": "This is the app.", "b": "It helps me learn English.", "kind": "thing", "ok": ["that", "which"], "result": ["This is the app ", "that", " helps me learn English."]}, {"a": "This is the café.", "b": "We meet there every Friday.", "kind": "place", "ok": ["where"], "result": ["This is the café ", "where", " we meet every Friday."]}, {"a": "I met a woman.", "b": "She paints amazing murals.", "kind": "person", "ok": ["who", "that"], "result": ["I met a woman ", "who", " paints amazing murals."]}, {"a": "We visited a market.", "b": "It sells food from 40 countries.", "kind": "thing", "ok": ["that", "which"], "result": ["We visited a market ", "that", " sells food from 40 countries."]}, {"a": "Boston is a city.", "b": "Students from everywhere live there.", "kind": "place", "ok": ["where"], "result": ["Boston is a city ", "where", " students from everywhere live."]}, {"a": "Do you know the man?", "b": "He is talking to our teacher.", "kind": "person", "ok": ["who", "that"], "result": ["Do you know the man ", "who", " is talking to our teacher?"]}, {"a": "I lost the umbrella.", "b": "My sister gave it to me.", "kind": "thing", "ok": ["that", "which"], "result": ["I lost the umbrella ", "that", " my sister gave me."], "note": "Do not repeat it: the umbrella that my sister gave me."}], "ch_paras": [["TalkBridge is an app ", [1, "where", "that", 1], " connects language learners from all over the world. It is perfect for students ", [2, "which", "who", 1], " want to practice speaking every day."], ["First, you choose a partner ", [3, "who", "which", 0], " speaks the language you are learning. Then you meet in a video room ", [4, "which", "where", 1], " you can talk, share photos, and play word games."], ["Our partners, ", [5, "that", "who", 1], " are all volunteers, come from more than 90 countries. The feature ", [6, "that", "who", 0], " users love most is “Correct Me,” which shows your mistakes after each chat."], ["TalkBridge is free for anyone ", [7, "where", "who", 1], " has an email address. Download it today and find a partner ", [8, "whose", "who", 0], " interests are the same as yours!"]], "ch_reasons": ["An app is a thing: that (or which).", "Students are people: who.", "A partner is a person: who.", "A video room is a place: where.", "After a comma (extra information), use who, never that.", "A feature is a thing: that.", "Anyone is a person: who.", "The interests belong to the partner: whose."], "ch_title": "TalkBridge: Practice English with the World", "ch_sub": "talkbridge-app.com", "chain": {"People": [["teacher", "A teacher is a person who helps students learn."], ["doctor", "A doctor is a person who helps sick people."], ["neighbor", "A neighbor is a person who lives next to you."], ["tourist", "A tourist is a person who visits a place on vacation."], ["roommate", "A roommate is a person who shares an apartment with you."], ["firefighter", "A firefighter is a person who puts out fires."], ["librarian", "A librarian is a person who works in a library."], ["pilot", "A pilot is a person who flies planes."]], "Things": [["umbrella", "An umbrella is a thing that keeps you dry in the rain."], ["passport", "A passport is a document that lets you travel to other countries."], ["charger", "A charger is a thing that gives your phone power."], ["backpack", "A backpack is a bag that you carry on your back."], ["key", "A key is a thing that opens a door."], ["fridge", "A fridge is a machine that keeps food cold."], ["map app", "A map app is an app that shows you the way."], ["toothbrush", "A toothbrush is a thing that you use to clean your teeth."]], "Places": [["airport", "An airport is a place where planes take off and land."], ["library", "A library is a place where you can borrow books."], ["gym", "A gym is a place where people exercise."], ["bakery", "A bakery is a place where you can buy bread."], ["beach", "A beach is a place where you can swim and relax."], ["laundromat", "A laundromat is a place where you wash your clothes."], ["museum", "A museum is a place where you can see art or history."], ["park", "A park is a place where people walk and play."]]}, "chain_rules": ["Your teacher shows a word on the screen.", "Student 1 defines it with who, that, or where: “A teacher is a person who helps students learn.”", "Student 2 takes one word from that sentence and defines it: “Students are people who go to school.”", "Keep the chain going around the room. You have 10 seconds each!", "Stuck? Say “Pass,” and the class can look at the example."], "heads": {"Person": ["teacher", "doctor", "firefighter", "police officer", "pilot", "nurse", "dentist", "farmer", "tourist", "baby", "grandmother", "neighbor", "roommate", "mail carrier", "astronaut", "singer", "taxi driver", "lifeguard", "artist", "soccer player"], "Place": ["airport", "hospital", "library", "beach", "supermarket", "gym", "museum", "zoo", "park", "bank", "post office", "train station", "hotel", "school", "desert", "mountain", "swimming pool", "movie theater", "bakery", "laundromat"], "Thing": ["umbrella", "passport", "phone charger", "toothbrush", "refrigerator", "key", "backpack", "sunglasses", "pillow", "wallet", "camera", "laptop", "scissors", "alarm clock", "guitar", "mirror", "bicycle", "credit card", "map", "candle"]}, "heads_rules": ["Groups of 3 or 4. One phone per group with the game open.", "The guesser holds the phone on their forehead, screen facing the group.", "The group describes the word: “It’s a person who…”, “It’s a place where…”, “It’s a thing that…”", "Do not say the word! Correct guess: tap Got it. Too hard: tap Pass.", "Rounds of 60 seconds. Then pass the phone to the next person."], "commas": [["My mother who lives in Lima calls me every Sunday.", "N", "My mother, who lives in Lima, calls me every Sunday."], ["The bus that goes to Harvard is always full.", "D", "The bus that goes to Harvard is always full."], ["Boston which has many universities is a great city for students.", "N", "Boston, which has many universities, is a great city for students."], ["People who speak two languages can help newcomers.", "D", "People who speak two languages can help newcomers."], ["My laptop which is five years old still works well.", "N", "My laptop, which is five years old, still works well."], ["The café where we study has free Wi-Fi.", "D", "The café where we study has free Wi-Fi."], ["Mount Everest which is in the Himalayas is the highest mountain in the world.", "N", "Mount Everest, which is in the Himalayas, is the highest mountain in the world."], ["The woman who helped me at the airport was very kind.", "D", "The woman who helped me at the airport was very kind."]], "commas_why": {"N": "We already know who or what. The clause is extra information, so it needs commas.", "D": "The clause tells us which one. It is necessary, so no commas."}, "rules": [["People", "who / that", "a person who speaks six languages"], ["Things", "which / that", "an app that helps you learn English"], ["Places", "where", "a room where you can study"], ["Possession (recognize)", "whose", "a partner whose interests are like yours"]], "defnd": [["Defining (necessary)", "tells you which one", "no commas", "who, which, that, where", "The bus that goes to Harvard is always full."], ["Non-defining (extra)", "adds extra information", "commas before and after", "who, which, where (never that)", "Boston, which has many universities, is a great city."]], "drop_note": "In defining clauses, you can drop that / which / who when it is the object: the phone (that) I bought. Never in non-defining clauses.", "n2b_test": "The delete test: delete the clause. Do you still know who or what? Yes → extra information → commas + who / which (never that). No → necessary information → no commas.", "watch": [["The woman which works at the museum is from Peru.", "The woman who works at the museum is from Peru.", "People: who"], ["This is the app who I use every day.", "This is the app that I use every day.", "Things: that / which"], ["This is the city that I was born.", "This is the city where I was born.", "Places: where"], ["The phone that I bought it last week is broken.", "The phone that I bought last week is broken.", "Do not repeat it."], ["My sister, that lives in Miami, is a nurse.", "My sister, who lives in Miami, is a nurse.", "After a comma: who / which"]], "jobs": ["how it works", "how to start", "what the app is and who it is for", "the people and the best feature"], "jobAns": ["2", "4", "1", "3"]}; const $ = id => document.getElementById(id);
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => x.setAttribute("aria-selected", x === b));
+  ["t0","t1","t2","t3","t4","t5"].forEach(t => $(t).hidden = b.dataset.tab !== t); stopC(); window.scrollTo(0, 0); });
+
+// ---------- rules card
+$("r1").innerHTML = `<table class="rt"><tr><th>For</th><th>Use</th><th>Example</th></tr>${D.rules.map(([a, b, c]) => `<tr><td><b>${a}</b></td><td class="u">${b}</td><td><i>${c}</i></td></tr>`).join("")}</table>`;
+$("r2").innerHTML = D.defnd.map(([t, u, c, w, e], i) => `<div class="dcard ${i ? "nd" : ""}"><h4>${t}</h4><p>${u}</p><p><b>${c}</b></p><p>${w}</p><p class="ex">${e}</p></div>`).join("");
+const tt = D.n2b_test.replace("The delete test: ", ""); $("rtest").innerHTML = "<b>The delete test.</b> " + tt.charAt(0).toUpperCase() + tt.slice(1);
+$("rdrop").textContent = D.drop_note;
+$("r3").innerHTML = D.watch.map(([a, b, c]) => `<div class="wm"><span class="no">✗ ${a}</span><span class="yes">✓ ${b}</span><span class="why">${c}</span></div>`).join("");
+// ---------- commas
+let ki = 0, kdone = new Set();
+$("kchips").innerHTML = D.commas.map((x, i) => `<button class="chip" data-i="${i}" aria-pressed="${i === 0}">${i + 1}</button>`).join("");
+$("kchips").onclick = e => { const b = e.target.closest(".chip"); if (b) { ki = +b.dataset.i; drawK(); } };
+function drawK() { $("kchips").querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", +c.dataset.i === ki));
+  $("kbig").innerHTML = `<div class="word" style="font-size:40px;line-height:1.3">${D.commas[ki][0]}</div>`; $("kmsg").textContent = ""; $("kres").innerHTML = ""; $("kscore").textContent = `${kdone.size} / 8`; }
+function pickK(t) { const [s0, ty, fix] = D.commas[ki];
+  if (t === ty) { kdone.add(ki); $("kmsg").className = "msg good"; $("kmsg").textContent = "✓ Correct! " + D.commas_why[ty];
+    $("kres").innerHTML = `<div class="result">${fix.replace(/,/g, '<b class="cm">,</b>')}</div>`; }
+  else { $("kmsg").className = "msg bad"; $("kmsg").textContent = "✗ Try the delete test: remove the clause. Do you still know who or what?"; }
+  $("kscore").textContent = `${kdone.size} / 8`; }
+$("kD").onclick = () => pickK("D"); $("kN").onclick = () => pickK("N");
+$("knext").onclick = () => { ki = (ki + 1) % D.commas.length; drawK(); }; drawK();
+
+// ---------- builder
+let bi = 0;
+$("bchips").innerHTML = D.builder.map((x, i) => `<button class="chip" data-i="${i}" aria-pressed="${i === 0}">${i + 1}</button>`).join("");
+$("bchips").onclick = e => { const b = e.target.closest(".chip"); if (b) { bi = +b.dataset.i; drawB(); } };
+const HINT = { person: "This is a person. Use who or that.", thing: "This is a thing. Use that or which.", place: "This is a place. Use where." };
+function drawB() { const x = D.builder[bi]; $("bchips").querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", +c.dataset.i === bi));
+  $("sa").textContent = x.a; $("sb").textContent = x.b; $("bmsg").textContent = ""; $("bmsg").className = "msg"; $("bres").innerHTML = "";
+  $("bwords").innerHTML = ["who", "which", "that", "where"].map(w => `<button class="w" data-w="${w}">${w}</button>`).join(""); }
+$("bwords").onclick = e => { const b = e.target.closest(".w"); if (!b) return; const x = D.builder[bi], w = b.dataset.w;
+  if (x.ok.includes(w)) { b.classList.add("right"); $("bmsg").className = "msg good"; $("bmsg").textContent = "✓ Yes! " + (x.ok.length > 1 ? `${x.ok.join(" or ")} are both correct.` : "");
+    $("bres").innerHTML = `<div class="result">${x.result[0]}<b>${w}</b>${x.result[2]}${x.note ? `<small>${x.note}</small>` : ""}</div>`; }
+  else { b.classList.remove("wrong"); void b.offsetWidth; b.classList.add("wrong"); $("bmsg").className = "msg bad"; $("bmsg").textContent = "✗ " + HINT[x.kind]; } };
+$("bnext").onclick = () => { bi = (bi + 1) % D.builder.length; drawB(); }; drawB();
+// ---------- choose
+const story = $("story"), jobsEl = $("jobs"); let done = new Set();
+function itemByN(n) { for (const p of D.ch_paras) for (const s of p) if (typeof s !== "string" && s[0] == n) return s; }
+function fb(ok, t) { $("fb").className = "fb " + (ok ? "good" : "bad"); $("fb").textContent = (ok ? "✓ " : "✗ ") + t; }
+function addWhy(n) { const it = itemByN(n), li = document.createElement("li"); li.dataset.n = n; li.innerHTML = `<b>(${n}) ${it[1 + it[3]]}</b>: ${D.ch_reasons[n - 1]}`;
+  const ul = $("whyList"), after = [...ul.children].find(x => +x.dataset.n > n); ul.insertBefore(li, after || null); $("whyBox").hidden = false; }
+function score() { $("score").textContent = `${done.size} / 8`; }
+function buildStory() { done = new Set(); let h = `<div class="url">${D.ch_sub}</div><h3>${D.ch_title}</h3>`;
+  D.ch_paras.forEach((p, pi) => { h += `<div class="para"><div class="pn">${pi + 1}</div><div>`;
+    p.forEach(s => { if (typeof s === "string") { h += s; return; } h += `<span class="ch"><span class="num">(${s[0]})</span><button class="opt" data-n="${s[0]}" data-k="0">${s[1]}</button><button class="opt" data-n="${s[0]}" data-k="1">${s[2]}</button></span>`; });
+    h += "</div></div>"; });
+  story.innerHTML = h;
+  jobsEl.innerHTML = D.ch_paras.map((p, pi) => `<div class="jrow"><div class="pn">${pi + 1}</div>` + D.jobs.map((j, k) => `<button class="job" data-p="${pi + 1}" data-k="${k}">${j}</button>`).join("") + "</div>").join("");
+  $("whyList").innerHTML = ""; $("whyBox").hidden = true; $("fb").className = "fb"; $("fb").textContent = "Tap an answer in the text."; score(); }
+function answer(n, k, silent) { const it = itemByN(n), ci = it[3], btns = story.querySelectorAll(`.opt[data-n="${n}"]`);
+  if (k == ci) { btns.forEach(b => { b.classList.remove("wrong"); b.classList.toggle("right", b.dataset.k == ci); b.classList.toggle("dim", b.dataset.k != ci); b.disabled = true; });
+    if (!done.has(+n)) { done.add(+n); addWhy(n); if (!silent) fb(true, `(${n}) ${it[1 + ci]}: ${D.ch_reasons[n - 1]}`); } }
+  else if (!silent) { const b = btns[k]; b.classList.remove("wrong"); void b.offsetWidth; b.classList.add("wrong"); fb(false, `(${n}) Not quite. Is it a person, a thing, or a place?`); }
+  score(); }
+story.addEventListener("click", e => { const b = e.target.closest(".opt"); if (b) answer(b.dataset.n, +b.dataset.k); });
+jobsEl.addEventListener("click", e => { const b = e.target.closest(".job"); if (!b) return;
+  if (D.jobAns[+b.dataset.k] == b.dataset.p) jobsEl.querySelectorAll(`.job[data-p="${b.dataset.p}"]`).forEach(x => { x.classList.remove("wrong"); x.classList.toggle("right", x === b); x.style.opacity = x === b ? 1 : .35; x.disabled = true; });
+  else { b.classList.remove("wrong"); void b.offsetWidth; b.classList.add("wrong"); } });
+$("showAll").onclick = () => { D.ch_paras.forEach(p => p.forEach(s => { if (typeof s !== "string") answer(s[0], s[3], true); }));
+  jobsEl.querySelectorAll(".job").forEach(b => { const c = D.jobAns[+b.dataset.k] == b.dataset.p; b.classList.toggle("right", c); b.style.opacity = c ? 1 : .35; b.disabled = true; }); };
+$("reset").onclick = buildStory; buildStory();
+// ---------- chain
+$("crules").innerHTML = D.chain_rules.map(r => `<li>${r}</li>`).join("");
+const cc = Object.keys(D.chain); let ci2 = 0, cw = -1, ctid = null;
+$("cchips").innerHTML = cc.map((c, i) => `<button class="chip" data-i="${i}" aria-pressed="${i === 0}">${c}</button>`).join("");
+$("cchips").onclick = e => { const b = e.target.closest(".chip"); if (!b) return; ci2 = +b.dataset.i; cw = -1; $("cchips").querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === b)); nextC(); };
+function stopC() { if (ctid) clearInterval(ctid); ctid = null; }
+function nextC() { const L = D.chain[cc[ci2]]; cw = (cw + 1) % L.length; $("cbig").innerHTML = `<div><small>${cc[ci2].toUpperCase()}: DEFINE IT!</small><div class="word">${L[cw][0]}</div></div>`;
+  $("cex").hidden = true; $("cshow").textContent = "Show example"; stopC(); $("ctime").textContent = 10; $("ctime").classList.remove("low"); }
+$("cnext").onclick = nextC;
+$("cshow").onclick = () => { const h = !$("cex").hidden; $("cex").hidden = h; $("cex").innerHTML = "<b>Example:</b> " + D.chain[cc[ci2]][cw][1]; $("cshow").textContent = h ? "Show example" : "Hide example"; };
+$("cstart").onclick = () => { stopC(); let l = 10; $("ctime").textContent = l; $("ctime").classList.remove("low");
+  ctid = setInterval(() => { l--; $("ctime").textContent = l; if (l <= 3) $("ctime").classList.add("low"); if (l <= 0) stopC(); }, 1000); };
+nextC();
+// ---------- heads up (shuffled every time the page opens)
+$("hrules").innerHTML = D.heads_rules.map(r => `<li>${r}</li>`).join("");
+let deck = []; Object.entries(D.heads).forEach(([cat, ws]) => ws.forEach(w => deck.push([cat, w])));
+for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+let pos = 0, got = [], passed = [], htid = null, hl = 60;
+function left() { $("hleft").textContent = `${deck.length - pos} words left in the deck`; }
+function showW() { if (pos >= deck.length) { for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; } pos = 0; }
+  const [c, w] = deck[pos]; $("hcat").textContent = c === "Person" ? "A PERSON" : c === "Place" ? "A PLACE" : "A THING"; $("hword").textContent = w; }
+function flash(col) { const f = $("hflash"); f.style.background = col; f.style.opacity = .55; setTimeout(() => f.style.opacity = 0, 250); }
+function endRound() { if (htid) clearInterval(htid); htid = null; $("hu").hidden = true;
+  $("hsum").hidden = false; $("hsum").innerHTML = `<h3>Round score: ${got.length}</h3><p><span class="g">Got it:</span> ${got.join(", ") || "none"}</p><p><span class="p">Passed:</span> ${passed.join(", ") || "none"}</p><p>Pass the phone to the next player and start a new round!</p>`; left(); }
+$("hstart").onclick = () => { got = []; passed = []; hl = 60; $("hsum").hidden = true; $("hu").hidden = false; $("hscore").textContent = "✓ 0"; $("ht").textContent = hl; $("ht").classList.remove("low"); showW();
+  htid = setInterval(() => { hl--; $("ht").textContent = hl; if (hl <= 10) $("ht").classList.add("low"); if (hl <= 0) endRound(); }, 1000); };
+$("hgot").onclick = () => { got.push(deck[pos][1]); pos++; $("hscore").textContent = "✓ " + got.length; flash("#1f7a4a"); showW(); };
+$("hpass").onclick = () => { passed.push(deck[pos][1]); pos++; flash("#ab100b"); showW(); };
+$("hstop").onclick = endRound;
+left();
+</script></body></html>
